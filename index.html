@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boolean Algebra – Step-by-Step Solutions</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1c2330;--mut:#5d6677;--line:#d9dde5;--acc:#1b6ef3;--ok:#16803c;--one:#e8f1ff;--wire:#3a4660;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151b;--card:#1b2029;--fg:#e8ecf3;--mut:#9aa4b6;--line:#2c3442;--acc:#6aa5ff;--ok:#4ade80;--one:#1d2c46;--wire:#9db0d3}}
+:root[data-theme="dark"]{--bg:#12151b;--card:#1b2029;--fg:#e8ecf3;--mut:#9aa4b6;--line:#2c3442;--acc:#6aa5ff;--ok:#4ade80;--one:#1d2c46;--wire:#9db0d3}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:960px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:8px 0}h2{margin:28px 0 10px;font-size:1.2rem;border-bottom:2px solid var(--acc);padding-bottom:4px}
+.note{color:var(--mut);font-size:.92rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chips a,.chips button{background:var(--card);color:var(--acc);border:1px solid var(--line);border-radius:20px;padding:6px 14px;text-decoration:none;font:inherit;font-size:.9rem;cursor:pointer}
+details.card{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0}
+summary{cursor:pointer;padding:12px 14px;font-weight:600;list-style:none;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▶";color:var(--acc);font-size:.8rem}
+details[open]>summary::before{content:"▼"}
+summary code{font-weight:500;font-size:.95rem}
+.body{padding:4px 14px 16px;border-top:1px solid var(--line)}
+h4{margin:18px 0 6px;color:var(--acc)}
+.sv{overflow-x:auto;border:1px solid var(--line);border-radius:8px;padding:6px;background:var(--bg)}
+.sv svg{display:block}
+.g{fill:var(--card);stroke:var(--fg);stroke-width:2}.w{fill:none;stroke:var(--wire);stroke-width:1.6}
+.lb{fill:var(--fg);font:600 15px ui-monospace,Menlo,Consolas,monospace}.out{fill:var(--acc)}
+.tw{overflow-x:auto}table{border-collapse:collapse;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:4px 10px;text-align:center;white-space:nowrap}th{background:var(--bg)}
+tr.one td{background:var(--one)}td.f{font-weight:700}
+ol.st{padding-left:22px;margin:0}ol.st li{margin:8px 0}
+.e{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.02rem}.why{color:var(--mut);font-size:.88rem}
+.ck{color:var(--ok);font-weight:700;margin-left:6px}.bad{color:#d33}
+.ans{margin-top:12px;padding:10px 14px;border-left:5px solid var(--ok);background:var(--bg);border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.1rem}
+.km{display:inline-block;margin:6px 14px 6px 0;vertical-align:top}.kmh{font-weight:600;margin-bottom:4px;color:var(--mut)}
+.kmt{border-collapse:separate;border-spacing:3px}.kmt th{font-size:.8rem;color:var(--mut);background:none;border:0;padding:2px 6px}
+.kmt td{width:44px;height:44px;position:relative;font-weight:700;font-size:1.1rem;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0}
+.kmt .z{color:var(--mut);font-weight:400}.mn{position:absolute;top:1px;left:4px;font:10px ui-monospace,monospace;color:var(--mut);font-style:normal}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}.tall{max-height:320px;overflow:auto}
+.wg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tg{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit;font-family:ui-monospace,monospace;font-size:.85rem;cursor:pointer}.tg.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.wr{padding:8px 12px;border-left:4px solid var(--acc);background:var(--bg);border-radius:6px;margin-bottom:6px}.led{display:inline-block;margin:4px 6px 0 0;padding:4px 10px;border-radius:14px;border:1px solid var(--line);font-family:ui-monospace,monospace;font-size:.85rem}.led.on{background:var(--ok);color:#fff;border-color:var(--ok)}
+.ci{display:inline-block;min-width:22px;border:2px solid var(--acc);border-radius:50%;padding:0 3px}.eq{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--bg);padding:6px 10px;border-radius:6px;display:inline-block;margin:4px 0}.fl{display:flex;flex-wrap:wrap;gap:8px}.fl .sv{flex:1 1 260px}
+</style></head><body><main>
+<h1>Boolean Algebra: Circuits, Truth Tables &amp; Simplification</h1>
+<p class="note">Tap a problem to reveal its solution. Every ✔ is computed live by testing all input combinations, so each step and the final answer are checked against the given function. Prime ′ means NOT. Problem 2-2(e) was read as xy′ + y′z′ + x′z′. K-map problems (3-1 to 3-8) are solved by an exact minimizer, and the coloured rings on each map mark the groups. 3-8(c) was read as A′B′CE′ + A′B′C′D′ + B′D′E′ + B′CD′ + CDE′ + BDE′.</p>
+<div class="chips" id="nav"></div>
+<div id="root"></div>
+</main>
+<script>
+const P=[
+["ex","1","x'yz + yz + xz'",["yz(x' + 1) + xz' | Factor yz from the first two terms","yz(1) + xz' | x′ + 1 = 1 (null law)","yz + xz' | Identity law (X·1 = X)"],"yz + xz'"],
+["ex","2","ABC + ABC' + AB'C",["AB(C + C') + AB'C | Factor AB from the first two terms","AB(1) + AB'C | C + C′ = 1 (complement law)","AB + AB'C | Identity law","A(B + B'C) | Factor A","A(B + C) | B + B′C = B + C (redundancy law)"],"A(B + C)"],
+["ex","3","xyz + x'y + xyz'",["xyz + xyz' + x'y | Commutative law (regroup)","xy(z + z') + x'y | Factor xy","xy(1) + x'y | z + z′ = 1","xy + x'y | Identity law","y(x + x') | Factor y","y(1) | x + x′ = 1","y | Identity law"],"y"],
+["ex","4","ABC + AB'(A'B')'",["ABC + AB'(A + B) | De Morgan: (A′B′)′ = A + B","ABC + AB'A + AB'B | Distribute AB′ over (A + B)","ABC + AB' + 0 | AA = A and BB′ = 0","ABC + AB' | Identity law (X + 0 = X)","A(BC + B') | Factor A","A(B' + BC) | Commutative law","A(B' + C) | B′ + BC = B′ + C (redundancy law)"],"A(B' + C)"],
+["ex","5","(A + B)'(A' + B')'",["(A'B')(AB) | De Morgan on each factor: (A+B)′ = A′B′, (A′+B′)′ = AB","A'AB'B | Commutative / associative law","(0)(0) | A′A = 0 and B′B = 0 (complement law)","0 | 0·0 = 0"],"0"],
+["ex","6","y(wz' + wz) + xy",["y(w(z' + z)) + xy | Factor w inside the bracket","y(w(1)) + xy | z′ + z = 1","yw + xy | Identity law","y(w + x) | Factor y"],"y(w + x)"],
+["22","2-2 (a)","x'y' + xy + x'y",["x'y' + x'y + xy | Commutative law","x'(y' + y) + xy | Factor x′","x'(1) + xy | y′ + y = 1","x' + xy | Identity law","x' + y | x′ + xy = x′ + y (redundancy law)"],"x' + y"],
+["22","2-2 (b)","(x + y)(x + y')",["x + yy' | Distributive law: (X+Y)(X+Z) = X + YZ","x + 0 | yy′ = 0 (complement law)","x | Identity law"],"x"],
+["22","2-2 (c)","x'y + xy' + xy + x'y'",["x'y + x'y' + xy' + xy | Commutative law (regroup)","x'(y + y') + x(y' + y) | Factor x′ and x","x'(1) + x(1) | y + y′ = 1","x' + x | Identity law","1 | x + x′ = 1 (complement law)"],"1"],
+["22","2-2 (d)","x' + xy + xz' + x'y'z'",["x' + x'y'z' + xy + xz' | Commutative law","x'(1 + y'z') + xy + xz' | Factor x′ from the first two terms","x' + xy + xz' | 1 + y′z′ = 1, so x′(1) = x′","x' + y + xz' | x′ + xy = x′ + y","y + (x' + xz') | Commutative / associative law","y + x' + z' | x′ + xz′ = x′ + z′"],"x' + y + z'"],
+["22","2-2 (e)","xy' + y'z' + x'z'",["xy' + y'z'(x + x') + x'z' | Multiply the middle term by 1 = x + x′","xy' + xy'z' + x'y'z' + x'z' | Distributive law","xy'(1 + z') + x'z'(y' + 1) | Factor xy′ and x′z′","xy'(1) + x'z'(1) | 1 + z′ = 1 and y′ + 1 = 1","xy' + x'z' | Identity law"],"xy' + x'z'"],
+["23","2-3 (a)","ABC + A'B + ABC'",["ABC + ABC' + A'B | Commutative law","AB(C + C') + A'B | Factor AB","AB(1) + A'B | C + C′ = 1","AB + A'B | Identity law","B(A + A') | Factor B","B(1) | A + A′ = 1","B | Identity law"],"B"],
+["23","2-3 (b)","x'yz + xz",["z(x'y + x) | Factor z","z(x + x'y) | Commutative law","z(x + y) | x + x′y = x + y (redundancy law)"],"z(x + y)"],
+["23","2-3 (c)","(x + y)'(x' + y')'",["(x'y')(xy) | De Morgan on each factor","x'xy'y | Commutative / associative law","(0)(0) | x′x = 0 and y′y = 0","0 | 0·0 = 0"],"0"],
+["23","2-3 (d)","xy + x(wz + wz')",["xy + x(w(z + z')) | Factor w inside the bracket","xy + x(w(1)) | z + z′ = 1","xy + xw | Identity law","x(y + w) | Factor x"],"x(y + w)"],
+["23","2-3 (e)","(BC' + A'D)(AB' + CD')",["BC'AB' + BC'CD' + A'DAB' + A'DCD' | Distribute the first factor over the second","A(BB')C' + B(C'C)D' + (A'A)B'D + A'C(DD') | Group complementary pairs","A(0)C' + B(0)D' + (0)B'D + A'C(0) | BB′ = C′C = A′A = DD′ = 0","0 + 0 + 0 + 0 | Null law: X·0 = 0","0 | Identity law"],"0"],
+["24","2-4 (a)","A'C' + ABC + AC'",["A'C' + AC' + ABC | Commutative law","C'(A' + A) + ABC | Factor C′","C'(1) + ABC | A′ + A = 1","C' + ABC | Identity law","C' + AB | C′ + CAB = C′ + AB (redundancy law)"],"C' + AB"],
+["24","2-4 (b)","(x'y' + z)' + z + xy + wz",["(x'y')'z' + z + xy + wz | De Morgan: (P + Q)′ = P′Q′","(x + y)z' + z + xy + wz | De Morgan: (x′y′)′ = x + y","(x + y)z' + z(1 + w) + xy | Factor z from z + wz","(x + y)z' + z + xy | 1 + w = 1","(x + y) + z + xy | z + Pz′ = z + P, with P = x + y","x(1 + y) + y + z | Regroup: x + xy = x(1 + y)","x + y + z | 1 + y = 1, then x(1) = x"],"x + y + z"],
+["24","2-4 (c)","A'B(D' + C'D) + B(A + A'CD)",["A'B(D' + C') + B(A + CD) | D′ + C′D = D′ + C′ and A + A′CD = A + CD","B(A'(D' + C') + A + CD) | Factor B","B(A + D' + C' + CD) | A + A′X = A + X, with X = D′ + C′","B(A + D' + C' + D) | C′ + CD = C′ + D","B(A + 1 + C') | D′ + D = 1","B(1) | A + 1 + C′ = 1 (null law)","B | Identity law"],"B"],
+["24","2-4 (d)","(A' + C)(A' + C')(A + B + C'D)",["(A' + CC')(A + B + C'D) | Distributive law: (X+Y)(X+Z) = X + YZ","(A' + 0)(A + B + C'D) | CC′ = 0","A'(A + B + C'D) | Identity law","A'A + A'B + A'C'D | Distribute A′","0 + A'B + A'C'D | A′A = 0","A'B + A'C'D | Identity law","A'(B + C'D) | Factor A′"],"A'(B + C'D)"]
+];
+const GN={ex:"Examples 1–6",22:"Practice problem 2-2",23:"Practice problem 2-3",24:"Practice problem 2-4"};
+const D=s=>s.replace(/'/g,"′");
+// ---------- parser ----------
+function parse(s){s=s.replace(/\s/g,"");let i=0;
+const fl=(c,t)=>c.flatMap(x=>x.t===t?x.c:[x]);
+function ex(){const c=[tm()];while(s[i]==="+"){i++;c.push(tm())}return c.length>1?{t:"or",c:fl(c,"or")}:c[0]}
+function tm(){const c=[fc()];while(i<s.length&&s[i]!=="+"&&s[i]!==")")c.push(fc());return c.length>1?{t:"and",c:fl(c,"and")}:c[0]}
+function fc(){let a=at();while(s[i]==="'"){i++;a={t:"not",a}}return a}
+function at(){const ch=s[i++];if(ch==="("){const e=ex();i++;return e}
+if(ch==="0"||ch==="1")return{t:"c",v:+ch};return{t:"v",n:ch}}
+return ex()}
+function ev(n,e){switch(n.t){case"v":return e[n.n];case"c":return n.v;case"not":return 1-ev(n.a,e);
+case"and":return n.c.every(x=>ev(x,e))?1:0;default:return n.c.some(x=>ev(x,e))?1:0}}
+function vr(n,s=new Set){if(n.t==="v")s.add(n.n);else if(n.t==="not")vr(n.a,s);else if(n.c)n.c.forEach(x=>vr(x,s));return s}
+function str(n){switch(n.t){case"v":return n.n;case"c":return""+n.v;
+case"not":return(n.a.t==="v"?n.a.n:"("+str(n.a)+")")+"'";
+case"and":return n.c.map(x=>x.t==="or"?"("+str(x)+")":str(x)).join("");
+default:return n.c.map(str).join(" + ")}}
+function rows(vs,fn){const n=vs.length,out=[];for(let r=0;r<(1<<n);r++){const e={};vs.forEach((v,i)=>e[v]=(r>>(n-1-i))&1);out.push([e,fn(e)])}return out}
+function equiv(a,b){const vs=[...new Set([...vr(a),...vr(b)])].sort();return rows(vs,e=>ev(a,e)===ev(b,e)).every(r=>r[1])}
+// ---------- schematic ----------
+function draw(root){
+let leaf=0;const W=[],G=[],SL=34,X0=60,COL=100;
+const lvl=n=>n.t==="v"||n.t==="c"?0:n.t==="not"?1+lvl(n.a):1+Math.max(...n.c.map(lvl));
+const wire=(p,mx,px,py)=>W.push(`<path class="w" d="M${p.x} ${p.y}H${mx}V${py}H${px}"/>`);
+function go(n){
+if(n.t==="v"||n.t==="c"){const y=34+leaf++*SL;G.push(`<text class="lb" x="4" y="${y+5}">${n.t==="v"?n.n:n.v}</text>`);return{x:26,y}}
+const L=lvl(n),left=X0+(L-1)*COL,kids=n.t==="not"?[n.a]:n.c,k=kids.map(go),cy=k.reduce((s,p)=>s+p.y,0)/k.length,m=k.length;
+if(n.t==="not"){wire(k[0],left-12,left,cy);
+G.push(`<g transform="translate(${left},${cy})"><path class="g" d="M0 -13L28 0L0 13Z"/><circle class="g" cx="32" cy="0" r="4"/></g>`);return{x:left+36,y:cy}}
+const H=Math.max(40,(m-1)*12+16),h=H/2,isOr=n.t==="or"||n.t==="nor",inv=n.t==="nand"||n.t==="nor";
+k.forEach((p,i)=>{const py=cy+(m===2?(i?10:-10):(i-(m-1)/2)*12);wire(p,left-12,left+(isOr?8:0),py)});
+const d=isOr?`M0 ${-h}H8C28 ${-h} 42 ${-h*.4} 50 0C42 ${h*.4} 28 ${h} 8 ${h}H0Q14 0 0 ${-h}Z`:`M0 ${-h}H26A${h} ${h} 0 0 1 26 ${h}H0Z`;
+const gw=isOr?50:26+h;G.push(`<g transform="translate(${left},${cy})"><path class="g" d="${d}"/>${inv?`<circle class="g" cx="${gw+4}" cy="0" r="4"/>`:""}</g>`);
+return{x:left+gw+(inv?8:0),y:cy}}
+const o=go(root),ex=o.x+36;
+W.push(`<path class="w" d="M${o.x} ${o.y}H${ex}"/>`);
+G.push(`<text class="lb out" x="${ex+6}" y="${o.y+5}">${arguments[1]||"F"}</text>`);
+const w=ex+30,h=34+Math.max(leaf-1,0)*SL+34;
+return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="Logic circuit">${W.join("")}${G.join("")}</svg>`}
+// ---------- table ----------
+function table(o,s){
+const vs=[...new Set([...vr(o),...vr(s)])].sort();
+const sub=(o.t==="or"||o.t==="and")?o.c:[];
+const head=vs.map(v=>`<th>${v}</th>`).join("")+sub.map(c=>`<th>${D(str(c))}</th>`).join("")+`<th>F</th><th>F simplified</th>`;
+let ok=true;
+const body=rows(vs,e=>[ev(o,e),ev(s,e)]).map(([e,[a,b]])=>{if(a!==b)ok=false;
+return`<tr class="${a?"one":""}">`+vs.map(v=>`<td>${e[v]}</td>`).join("")+sub.map(c=>`<td>${ev(c,e)}</td>`).join("")+`<td class="f">${a}</td><td class="f">${b}</td></tr>`}).join("");
+return{html:`<div class="tw"><table><tr>${head}</tr>${body}</table></div>`,ok}}
+// ---------- page ----------
+let html="",nav="",seen={};
+const tk=b=>b?`<span class="ck">✔</span>`:`<span class="ck bad">✘</span>`;
+P.forEach(([g,lab,f,st,a],i)=>{
+if(!seen[g]){seen[g]=1;html+=`<h2 id="g${g}">${GN[g]}</h2>`;nav+=`<a href="#g${g}">${GN[g]}</a>`}
+const o=parse(f),s=parse(a),t=table(o,s);
+const steps=[[f,"Given"],...st.map(x=>x.split(" | "))];
+const li=steps.map(([e,w])=>`<li><span class="e">${D(e)}</span>${tk(equiv(o,parse(e)))}<div class="why">${w}</div></li>`).join("");
+html+=`<details class="card"><summary>Problem ${lab} <code>F = ${D(f)}</code></summary><div class="body">
+<h4>a. Circuit diagram</h4><div class="sv">${draw(o)}</div>
+<h4>b. Truth table</h4>${t.html}<p class="note">Shaded rows are where F = 1. F and the simplified F are identical in every row ${tk(t.ok)}</p>
+<h4>c. Simplification using Boolean algebra</h4><ol class="st">${li}</ol>
+<div class="ans">Answer: F = ${D(a)} ${tk(equiv(o,s))}</div>
+<h4>d. Simplified circuit diagram</h4><div class="sv">${draw(s)}</div></div></details>`});
+// ===== K-map section =====
+Object.assign(GN,{31:"Problem 3-1: three-variable maps",32:"Problem 3-2: three-variable expressions",33:"Problem 3-3: four-variable maps",34:"Problem 3-4: four-variable maps",35:"Problem 3-5: four-variable expressions",38:"Problem 3-8: five-variable maps"});
+const pc=x=>{let c=0;while(x){c+=x&1;x>>=1}return c};
+function qm(n,ms){
+let cur=new Map();ms.forEach(m=>cur.set(m+":0",{v:m,d:0}));const pr=[];
+while(cur.size){const a=[...cur.values()],u=new Set(),nx=new Map();
+for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++){if(a[i].d!==a[j].d)continue;const x=a[i].v^a[j].v;
+if(x&&!(x&(x-1))){const v=a[i].v&a[j].v,d=a[i].d|x;u.add(i);u.add(j);nx.set(v+":"+d,{v,d})}}
+a.forEach((p,i)=>{if(!u.has(i))pr.push(p)});cur=nx}
+const cov=pr.map(p=>ms.filter(m=>(m&~p.d)===p.v)),idx=pr.map((p,i)=>i),ess=new Set();
+ms.forEach(m=>{const c=idx.filter(i=>cov[i].includes(m));if(c.length===1)ess.add(c[0])});
+const got=new Set();ess.forEach(i=>cov[i].forEach(m=>got.add(m)));
+const rest=ms.filter(m=>!got.has(m)),cand=idx.filter(i=>!ess.has(i)&&cov[i].some(m=>rest.includes(m)));
+let best=[],bs=null;
+if(rest.length)for(let k=1;k<(1<<cand.length);k++){const pick=cand.filter((c,i)=>k>>i&1);
+if(!rest.every(m=>pick.some(i=>cov[i].includes(m))))continue;
+const sc=[pick.length,pick.reduce((s,i)=>s+n-pc(pr[i].d),0)];
+if(!bs||sc[0]<bs[0]||(sc[0]===bs[0]&&sc[1]<bs[1])){bs=sc;best=pick}}
+return[...ess,...best].map(i=>({...pr[i],cov:cov[i],ess:ess.has(i)})).sort((a,b)=>b.cov.length-a.cov.length)}
+const term=(p,V)=>{const n=V.length;let s="";V.forEach((v,i)=>{const b=1<<(n-1-i);if(!(p.d&b))s+=v+((p.v&b)?"":"'")});return s||"1"};
+const PAL=["#1b6ef3","#e8590c","#2f9e44","#ae3ec9","#d6336c","#0c8599","#f08c00","#5c7cfa"],G4=[0,1,3,2],bin=(x,w)=>x.toString(2).padStart(w,"0");
+function kmap(V,ones,gr){const n=V.length,rb=n===3?1:2,rows=n===3?[0,1]:G4,mp=n===5?2:1;
+const rv=n===3?V[0]:n===4?V.slice(0,2).join(""):V.slice(1,3).join(""),cv=n===3?V.slice(1).join(""):n===4?V.slice(2).join(""):V.slice(3).join("");
+let out="";for(let a=0;a<mp;a++){
+let t=`<div class="km">${mp===2?`<div class="kmh">${V[0]} = ${a}</div>`:""}<table class="kmt"><tr><th>${rv}\\${cv}</th>${G4.map(c=>`<th>${bin(c,2)}</th>`).join("")}</tr>`;
+rows.forEach(r=>{t+=`<tr><th>${bin(r,rb)}</th>`;G4.forEach(c=>{const m=(a<<4)|(r<<2)|c,sh=[];
+gr.forEach((g,i)=>{if(g.cov.includes(m))sh.push(`inset 0 0 0 ${3*(sh.length+1)}px ${PAL[i%PAL.length]}`)});
+t+=`<td style="box-shadow:${sh.join(",")||"none"}"><i class="mn">${m}</i>${ones.includes(m)?"1":'<span class="z">0</span>'}</td>`});t+="</tr>"});
+out+=t+"</table></div>"}return out}
+const K=[["31","3-1 (a)","m","xyz",[0,1,5,7]],["31","3-1 (b)","m","xyz",[1,2,3,6,7]],["31","3-1 (c)","m","xyz",[3,5,6,7]],["31","3-1 (d)","m","ABC",[0,2,3,4,6]],
+["32","3-2 (a)","e","xyz","xy + x'y'z' + x'yz'"],["32","3-2 (b)","e","xyz","x'y' + yz + x'yz'"],["32","3-2 (c)","e","ABC","A'B + BC' + B'C'"],
+["33","3-3 (a)","m","ABCD",[4,6,7,15]],["33","3-3 (b)","m","wxyz",[2,3,12,13,14,15]],["33","3-3 (c)","m","ABCD",[3,7,11,13,14,15]],
+["34","3-4 (a)","m","wxyz",[1,4,5,6,12,14,15]],["34","3-4 (b)","m","ABCD",[0,1,2,4,5,7,11,15]],["34","3-4 (c)","m","wxyz",[2,3,10,11,12,13,14,15]],["34","3-4 (d)","m","ABCD",[0,2,4,5,6,7,8,10,13,15]],
+["35","3-5 (a)","e","wxyz","w'z + xz + x'y + wx'z"],["35","3-5 (b)","e","ABCD","B'D + A'BC' + AB'C + ABC'"],["35","3-5 (c)","e","ABCD","AB'C + B'C'D' + BCD + ACD' + A'B'C + A'BC'D"],["35","3-5 (d)","e","wxyz","wxy + yz + xy'z + x'y"],
+["38","3-8 (a)","m","ABCDE",[0,1,4,5,16,17,21,25,29]],["38","3-8 (b)","m","ABCDE",[0,2,3,4,5,6,7,11,15,16,18,19,23,27,31]],["38","3-8 (c)","e","ABCDE","A'B'CE' + A'B'C'D' + B'D'E' + B'CD' + CDE' + BDE'"]];
+K.forEach(([g,lab,ty,vs,d])=>{
+if(!seen[g]){seen[g]=1;html+=`<h2 id="g${g}">${GN[g]}</h2>`;nav+=`<a href="#g${g}">${GN[g]}</a>`}
+const V=[...vs],n=V.length,all=[...Array(1<<n).keys()],envOf=m=>{const e={};V.forEach((v,i)=>e[v]=(m>>(n-1-i))&1);return e};
+let o=null,ms,s1="";
+if(ty==="e"){o=parse(d);ms=all.filter(m=>ev(o,envOf(m)));
+s1=`<p>Expand each product term into minterms (a missing variable covers both of its values):</p><ol class="st">`+(o.t==="or"?o.c:[o]).map(c=>`<li><span class="e">${D(str(c))}</span> → ${all.filter(m=>ev(c,envOf(m))).map(m=>"m"+m).join(", ")}</li>`).join("")+`</ol>`}
+else ms=d;
+const ch=qm(n,ms),sop=ch.map(p=>term(p,V)).join(" + "),s=parse(sop),ok=all.every(m=>ev(s,envOf(m))===(ms.includes(m)?1:0));
+const lg=ch.map((p,i)=>{const kept=[],el=[];V.forEach((v,j)=>{if((p.d>>(n-1-j))&1)el.push(v);else kept.push(`${v}=${(p.v>>(n-1-j))&1}`)});
+return`<li><span class="sw" style="background:${PAL[i%PAL.length]}"></span>Group ${i+1}: ${p.cov.map(m=>"m"+m).join(", ")} (${p.cov.length} cells${p.ess?", essential":""})<div class="why">Constant: ${kept.join(", ")||"none"}. Eliminated (changes inside the group): ${el.join(", ")||"none"}. Term: <b>${D(term(p,V))}</b></div></li>`}).join("");
+let okT=true;
+const tb=all.map(m=>{const e=envOf(m),a=ms.includes(m)?1:0,b=ev(s,e);if(a!==b)okT=false;return`<tr class="${a?"one":""}">`+V.map(v=>`<td>${e[v]}</td>`).join("")+`<td>${m}</td><td class="f">${a}</td><td class="f">${b}</td></tr>`}).join("");
+html+=`<details class="card"><summary>Problem ${lab} <code>${ty==="m"?`F(${V.join(", ")}) = Σ(${d.join(", ")})`:`F = ${D(d)}`}</code></summary><div class="body">
+${o?`<h4>Original circuit</h4><div class="sv">${draw(o)}</div>`:""}
+<h4>Step 1: List the minterms</h4>${s1}<p class="e">F = Σ(${ms.join(", ")})</p>
+<h4>Step 2: Fill the K-map</h4><p class="note">Place 1 in each minterm cell and 0 elsewhere. Rows and columns follow Gray code so neighbours differ by one variable; the edges wrap around.</p><div>${kmap(V,ms,ch)}</div>
+<h4>Step 3: Group the 1s and read each group</h4><p class="note">Use the largest groups of 1, 2, 4, 8 or 16 cells that cover every 1. Each coloured ring on the map is one group.</p><ol class="st">${lg}</ol>
+<div class="ans">Answer: F = ${D(sop)} ${tk(ok)}</div>
+<h4>Step 4: Simplified circuit</h4><div class="sv">${draw(s)}</div>
+<h4>Truth table check</h4><div class="tw tall"><table><tr>${V.map(v=>`<th>${v}</th>`).join("")}<th>m</th><th>F</th><th>F simplified</th></tr>${tb}</table></div><p class="note">F and the simplified F match in every row ${tk(okT)}</p></div></details>`});
+// ===== Design problem: three or four inputs high =====
+GN.dz="Design problem: output 1 when three or four inputs are 1";
+(function(){
+const V=["A","B","C","D"],L=v=>({t:"v",n:v}),lit=(v,b)=>b?L(v):{t:"not",a:L(v)};
+const env=m=>{const e={};V.forEach((v,i)=>e[v]=(m>>(3-i))&1);return e};
+const all=[...Array(16).keys()],ones=all.filter(m=>pc(m)>=3),zeros=all.filter(m=>pc(m)<3);
+function ev2(n,e){switch(n.t){case"v":return e[n.n];case"not":return 1-ev2(n.a,e);
+case"and":return n.c.every(x=>ev2(x,e))?1:0;case"or":return n.c.some(x=>ev2(x,e))?1:0;
+case"nand":return n.c.every(x=>ev2(x,e))?0:1;default:return n.c.some(x=>ev2(x,e))?0:1}}
+const ch=qm(4,ones),gz=qm(4,zeros);
+const kept=p=>V.map((v,j)=>[v,(p.v>>(3-j))&1,(p.d>>(3-j))&1]).filter(x=>!x[2]);
+const A1={t:"or",c:ch.map(p=>({t:"and",c:kept(p).map(([v,b])=>lit(v,b))}))};
+const A2={t:"nand",c:ch.map(p=>({t:"nand",c:kept(p).map(([v,b])=>lit(v,b))}))};
+const A3={t:"nor",c:gz.map(p=>({t:"nor",c:kept(p).map(([v,b])=>lit(v,b?0:1))}))};
+const ok=a=>all.every(m=>ev2(a,env(m))===(pc(m)>=3?1:0));
+const sop=ch.map(p=>term(p,V)).join(" + "),fz=gz.map(p=>term(p,V)).join(" + ");
+const sums=gz.map(p=>kept(p).map(([v,b])=>v+(b?"'":"")).join(" + "));
+const pos=sums.map(s=>"("+s+")").join("");
+const nandE="("+ch.map(p=>"("+term(p,V)+")'").join("")+")'",norE="("+sums.map(s=>"("+s+")'").join(" + ")+")'";
+const tb=all.map(m=>{const e=env(m);return`<tr class="${pc(m)>=3?"one":""}">`+V.map(v=>`<td>${e[v]}</td>`).join("")+`<td>${m}</td><td>${pc(m)}</td><td class="f">${pc(m)>=3?1:0}</td></tr>`}).join("");
+const lg=(gr)=>gr.map((p,i)=>`<li><span class="sw" style="background:${PAL[i%PAL.length]}"></span>${p.cov.map(m=>"m"+m).join(", ")} → <b>${D(term(p,V))}</b></li>`).join("");
+if(!seen.dz){seen.dz=1;html+=`<h2 id="gdz">${GN.dz}</h2>`;nav+=`<a href="#gdz">Design problem</a>`}
+html+=`<details class="card"><summary>Example 1: Combinational logic circuit <code>F = 1 when at least three of A, B, C, D are 1</code></summary><div class="body">
+<h4>Step 1: Truth table</h4><p class="note">Four inputs A, B, C, D (A is the MSB). F = 1 only in rows that have three or four 1s.</p><div class="tw tall"><table><tr><th>A</th><th>B</th><th>C</th><th>D</th><th>m</th><th>number of 1s</th><th>F</th></tr>${tb}</table></div>
+<p class="e">F = Σ(${ones.join(", ")})</p>
+<h4>Step 2: Unsimplified Boolean expression</h4><p class="note">Write one product term (minterm) for every row where F = 1, then OR them together. A 1 in the row means the variable is uncomplemented, a 0 means it is complemented.</p><ol class="st">${ones.map(m=>`<li><span class="e">${D(term({v:m,d:0},V))}</span><div class="why">m${m}: ABCD = ${m.toString(2).padStart(4,"0")}</div></li>`).join("")}</ol><div class="ans">F = ${D(ones.map(m=>term({v:m,d:0},V)).join(" + "))}</div><p class="note">Unsimplified circuit: five 4-input AND gates feeding one 5-input OR gate, with inverters on the complemented inputs.</p><div class="sv">${draw({t:"or",c:ones.map(m=>({t:"and",c:V.map((v,j)=>lit(v,(m>>(3-j))&1))}))})}</div><p class="note">Verified on all 16 input rows ${tk(ok({t:"or",c:ones.map(m=>({t:"and",c:V.map((v,j)=>lit(v,(m>>(3-j))&1))}))}))}</p>
+<h4>Step 3: K-map and simplification</h4><div>${kmap(V,ones,ch)}</div><ol class="st">${lg(ch)}</ol>
+<div class="ans">F = ${D(sop)}</div><p class="note">All four groups are essential: each covers one minterm (m7, m11, m13 or m14) that no other group covers.</p>
+<h4>a. Basic gates (AND–OR)</h4><p class="note">Implement the sum of products directly: four 3-input AND gates feeding one 4-input OR gate. F = ${D(sop)}</p><div class="sv">${draw(A1)}</div><p class="note">5 gates. Verified on all 16 input rows ${tk(ok(A1))}</p>
+<h4>b. NAND only (NAND–NAND)</h4><ol class="st"><li><span class="e">F = ${D(sop)}</span><div class="why">Simplified sum of products</div></li><li><span class="e">F = (${D(sop)})″</span><div class="why">Double complement (X″ = X)</div></li><li><span class="e">F = ${D(nandE)}</span><div class="why">De Morgan: the inner complement turns the OR of products into an AND of NANDs</div></li></ol>
+<div class="ans">F = ${D(nandE)}</div><p class="note">Four 3-input NAND gates feed one 4-input NAND gate.</p><div class="sv">${draw(A2)}</div><p class="note">5 gates. Verified on all 16 input rows ${tk(ok(A2))}</p>
+<h4>c. NOR only (NOR–NOR)</h4><p class="note">NOR–NOR needs a product of sums. Group the 0s of F (shown as 1s on the map of F′, which is 1 when at least two inputs are 0):</p><div>${kmap(V,zeros,gz)}</div><ol class="st">${lg(gz)}</ol>
+<ol class="st"><li><span class="e">F′ = ${D(fz)}</span><div class="why">Sum of products read from the groups of 0s</div></li><li><span class="e">F = ${D(pos)}</span><div class="why">Complement both sides and apply De Morgan to each product: (A′B′)′ = A + B, and so on</div></li><li><span class="e">F = ${D(norE)}</span><div class="why">Each sum (X + Y) is the complement of NOR(X, Y); a final NOR of those gives their product</div></li></ol>
+<div class="ans">F = ${D(norE)}</div><p class="note">Six 2-input NOR gates feed one 6-input NOR gate.</p><div class="sv">${draw(A3)}</div><p class="note">7 gates. Verified on all 16 input rows ${tk(ok(A3))}</p>
+</div></details>`;
+})();
+// ===== Concepts: MUX, DEMUX, comparators =====
+GN.cc="Concepts: multiplexers, demultiplexers and comparators";
+const NV=n=>({t:"v",n}),NN=a=>({t:"not",a}),NC=v=>({t:"c",v}),AND=(...c)=>({t:"and",c}),OR=(...c)=>({t:"or",c});
+const sv=(a,l)=>`<div class="sv">${draw(a,l)}</div>`,lt=(n,b)=>b?NV(n):NN(NV(n));
+const tbl=(h,r)=>`<div class="tw"><table><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${r.map(x=>`<tr>${x.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table></div>`;
+const led=(l,v)=>`<span class="led ${v?"on":""}">${l} = ${v}</span>`;
+const WG=[];const wdg=(id,keys,init,fn)=>{WG.push([id,keys,init,fn]);return`<div id="${id}"></div>`};
+function initWidgets(){WG.forEach(([id,keys,init,fn])=>{const el=document.getElementById(id);if(!el)return;const st={};keys.forEach((k,i)=>st[k]=init?init[i]:0);
+const r=()=>{el.innerHTML=`<div class="wg">${keys.map(k=>`<button class="tg ${st[k]?"on":""}" data-k="${k}">${k} = ${st[k]}</button>`).join("")}</div><div class="wr">${fn(st)}</div>`;el.querySelectorAll("button").forEach(b=>b.onclick=()=>{st[b.dataset.k]^=1;r()})};r()})}
+function muxImpl(ms,V,sel){const k=[0,1,2].find(i=>!sel.includes(i)),dv=V[k],I=[],cells=[];
+for(let s=0;s<4;s++){const e={};e[V[sel[0]]]=s>>1;e[V[sel[1]]]=s&1;const mm=[0,1].map(d=>{e[dv]=d;return V.reduce((a,v)=>a*2+e[v],0)});
+cells.push(mm);const f=mm.map(m=>ms.includes(m)?1:0);I.push(f[0]===f[1]?""+f[0]:f[0]?dv+"'":dv)}
+return{I,cells,dv}}
+function muxEx(title,ms,V,sel){const{I,cells,dv}=muxImpl(ms,V,sel),S1=V[sel[0]],S0=V[sel[1]];
+const dat=I.map(x=>x==="0"?NC(0):x==="1"?NC(1):x.endsWith("'")?NN(NV(dv)):NV(dv));
+const ast=OR(...dat.map((d,s)=>AND(d,lt(S1,s>>1),lt(S0,s&1))));
+const good=[...Array(8).keys()].every(m=>{const e={};V.forEach((v,i)=>e[v]=(m>>(2-i))&1);return ev(ast,e)===(ms.includes(m)?1:0)});
+const cell=(m,on)=>on?`<span class="ci">${m}</span>`:m;
+return`<h4>${title}</h4><p class="note">Selects: ${S1} → S1 and ${S0} → S0, data variable: ${dv}. Each column lists the two minterms that differ only in ${dv}; circled = F is 1.</p>`+
+tbl([""].concat(I.map((x,i)=>"I"+i)),[[D(dv+"'")].concat(cells.map(c=>cell(c[0],ms.includes(c[0])))),[dv].concat(cells.map(c=>cell(c[1],ms.includes(c[1])))),["<b>Apply</b>"].concat(I.map(x=>`<b>${D(x)}</b>`))])+
+sv(ast,"F")+`<p class="note">Checked against Σ(${ms.join(", ")}) on all 8 input rows ${tk(good)}</p>`}
+const mux21=OR(AND(NV("D0"),lt("S",0)),AND(NV("D1"),lt("S",1)));
+const mux41=OR(...[0,1,2,3].map(i=>AND(NV("I"+i),lt("S1",i>>1),lt("S0",i&1))));
+const card=(t,s,b)=>`<details class="card"><summary>${t} <code>${s}</code></summary><div class="body">${b}</div></details>`;
+const XN=(a,b)=>OR(AND(NN(NV(a)),NN(NV(b))),AND(NV(a),NV(b)));
+const muxBody=`<h4>What it does</h4><p>A <b>multiplexer (MUX)</b>, also called a <b>data selector</b>, switches one of several inputs through to a single output. Picture a rotary switch whose position is set by a binary number. The binary number comes from the <b>select lines</b>: with n select lines the MUX chooses among 2<sup>n</sup> data inputs.</p>
+<ul><li>1 select line: 2-to-1 MUX</li><li>2 select lines: 4-to-1 MUX</li><li>3 select lines: 8-to-1 MUX (74151)</li><li>4 select lines: 16-to-1 MUX</li></ul>
+<h4>How it works inside</h4><p>Every data input has its own AND gate. The other inputs of that AND gate are the select lines, in true or complemented form, wired so that exactly one select combination "opens" that gate. All other AND gates output 0. A final OR gate collects the outputs, so Y equals the one data input that is currently enabled.</p>
+<h4>2-to-1 MUX</h4><p class="eq">Y = S′·D0 + S·D1</p>${tbl(["S","Y"],[["0","D0"],["1","D1"]])}${sv(mux21,"Y")}
+<h4>4-to-1 MUX</h4><p class="eq">Y = S1′S0′·I0 + S1′S0·I1 + S1S0′·I2 + S1S0·I3</p>${tbl(["S1","S0","Y"],[["0","0","I0"],["0","1","I1"],["1","0","I2"],["1","1","I3"]])}${sv(mux41,"Y")}
+<p><b>Try it:</b> tap the buttons to change the data inputs and select lines.</p>${wdg("w-mux",["I0","I1","I2","I3","S1","S0"],[0,1,1,0,1,0],st=>{const s=st.S1*2+st.S0;return`S1S0 = ${st.S1}${st.S0} (decimal ${s}) → input I${s} is switched to the output → <b>Y = ${st["I"+s]}</b>. The other three inputs are ignored.`})}
+<h4>Implementing a Boolean function with a MUX</h4><p>A MUX already contains every minterm of its select lines, so it can implement a function directly. A function of n variables fits a 2<sup>n−1</sup>-to-1 MUX: n−1 variables go to the select lines and the last variable (or its complement, 0 or 1) feeds the data inputs.</p>
+<ol class="st"><li>List the minterms in columns, one column per select combination. Each column holds two minterms that differ only in the data variable (top: variable = 0, bottom: variable = 1).</li><li>Circle the minterms where F = 1.</li><li>Neither circled: connect <b>0</b>. Both circled: connect <b>1</b>.</li><li>Only the bottom circled: connect the variable <b>A</b>. Only the top circled: connect <b>A′</b>.</li></ol>
+${muxEx("Example 1: F(A,B,C) = Σ(1,3,5,6), B and C as selects",[1,3,5,6],["A","B","C"],[1,2])}
+${muxEx("Example 2: same F, A and B as selects",[1,3,5,6],["A","B","C"],[0,1])}
+<p class="note">Both give the same function. Choosing different select variables changes only the data inputs, which is why you can pick whichever variables suit the design.</p>
+<h4>Real ICs</h4><p><b>74151 (one-of-eight):</b> data inputs D0–D7, select inputs C B A (A is the least significant bit), an active-LOW strobe G̅ and two outputs: Y and its complement W. When G̅ is HIGH the MUX is disabled (Y = LOW, W = HIGH) whatever the other inputs are. When G̅ is LOW, the select code CBA picks D<sub>CBA</sub>.</p>
+<ul><li><b>Example a:</b> A=0, B=1, C=0, D0=1, D1=0, D2=1, D3=0, D4=1, D5=1, D6=1, D7=0, G=1. The strobe is HIGH so the MUX is disabled: <b>Y = LOW</b>, whatever the select code.</li><li><b>Example b:</b> same data, but A=1, B=1, C=1 and G=0. CBA = 111 = 7, so <b>Y = D7 = 0</b>.</li></ul>
+<p><b>74157 (quad 2-to-1):</b> four 2-to-1 MUXes sharing one select line A/B and one strobe G̅. With G̅ LOW, A/B = 0 sends the four A inputs to 1Y–4Y and A/B = 1 sends the B inputs. With G̅ HIGH all outputs are LOW. Example: A/B=0, G̅=0, A=1001, B=0110 gives Y = 1001; with A/B=1 it gives Y = 0110.</p>
+<h4>Applications</h4><p><b>Parallel-to-serial converter.</b> Load a parallel word on D0–D7 and drive the select lines with a 0–7 counter. At each clock pulse the counter selects the next input, so the bits leave the single output Y one after another. Using the slide's data D0…D7 = 1,0,0,1,0,1,1,0:</p>${wdg("w-p2s",["D0","D1","D2","D3","D4","D5","D6","D7"],[1,0,0,1,0,1,1,0],st=>`Counter 000 → 111 sends out the serial stream <b>${[0,1,2,3,4,5,6,7].map(i=>st["D"+i]).join(" ")}</b> (D0 first).`)}
+<p><b>Logic-function generator.</b> A 74151 with C, B, A as the logic variables and each data input tied to +5 V (1) or ground (0) generates any 3-variable function. The slide example Y = C′B′A + C′BA′ + CB′A + CBA′ ties D1, D2, D5, D6 to 1 and the other four to 0.</p>
+<p><b>Multiplexed display.</b> A 74157 chooses between two 4-bit registers (X = 0110 and M = 1001) so that one BCD-to-7-segment decoder (7447) and one display are shared. A/B = 0 displays X (6); A/B = 1 displays M (9).</p>`;
+const dm=(i,n)=>AND(NV("D"),...[...Array(n).keys()].map(j=>lt("S"+(n-1-j),(i>>(n-1-j))&1)));
+const dmuxBody=`<h4>What it does</h4><p>A <b>demultiplexer (DMUX)</b>, or <b>data distributor</b>, does the opposite of a MUX: it switches a single input through to one of several outputs. The select lines say which output receives the data; the other outputs stay inactive.</p>
+<h4>How it works inside</h4><p>Each output is an AND gate that combines the data input with one decoded select combination, so only the selected gate can pass the data.</p>
+<h4>1-to-2 DMUX</h4><p class="eq">Q0 = D·S′ &nbsp; Q1 = D·S</p>${tbl(["S","Q0","Q1"],[["0","D","0"],["1","0","D"]])}<div class="fl">${sv(dm(0,1),"Q0")}${sv(dm(1,1),"Q1")}</div>
+<h4>1-to-4 DMUX</h4><p class="eq">Y0 = D·S1′S0′ &nbsp; Y1 = D·S1′S0 &nbsp; Y2 = D·S1S0′ &nbsp; Y3 = D·S1S0</p><div class="fl">${[0,1,2,3].map(i=>sv(dm(i,2),"Y"+i)).join("")}</div>
+<p><b>Try it:</b> the selected output copies D, the others stay 0.</p>${wdg("w-dm",["D","S1","S0"],[1,1,0],st=>{const s=st.S1*2+st.S0;return`Select ${st.S1}${st.S0} → output Y${s} gets D = ${st.D}.<div>${[0,1,2,3].map(i=>led("Y"+i,i===s?st.D:0)).join("")}</div>`})}
+<h4>A decoder is a demultiplexer</h4><p>A decoder with an enable input is physically a DMUX. Feed the data signal into an enable input (or the spare input), and use the decoder's code inputs as the select lines. Because most decoder outputs are active LOW, the selected output goes LOW when the data enables the chip.</p>
+<ul><li><b>7442 (1-to-8):</b> BCD-to-decimal decoder. Use the A, B, C inputs as select lines S0, S1, S2 and the D input as the data input. Outputs 0–7 are used; 8 and 9 are not. While D = 0 the selected output is LOW. With D = 1 the code is 8 or 9, so outputs 0–7 all stay HIGH. The selected output therefore follows D.</li><li><b>74154 (1-to-16):</b> 4-to-16 decoder with select lines S0–S3 (weights 1, 2, 4, 8) and two active-LOW enables G̅1 and G̅2. Data goes to one enable (G̅1) and the other is held LOW.</li><li><b>74LS138 (1-to-8):</b> enables G1 (active HIGH), G̅2A and G̅2B (active LOW). Data on G1 gives an inverted output (data = 1 pulls the selected line LOW); data on G̅2A gives a non-inverted output.</li></ul>
+<h4>Application: basic home security system</h4><p>A 74151 MUX and a 74138 DMUX share one 0–7 counter. At every clock pulse the counter selects the next of eight door/window switches in the MUX (parallel-to-serial) and, at the same moment, the matching output of the DMUX (serial-to-parallel). The MUX output Y drives the DMUX enable G1. A switch opens when a door or window opens, so its pull-up resistor makes the MUX input HIGH. G1 then goes HIGH, the DMUX output for that same position goes LOW and its LED lights. A closed switch is grounded, so Y is LOW, the DMUX stays disabled and the LED is off.</p>`;
+const cmpBody=`<h4>What it does</h4><p>A <b>comparator</b> compares two binary numbers. The simplest kind only checks equality; a magnitude comparator also says which number is larger.</p>
+<h4>1-bit comparator</h4><p>Two bits are equal when both are 0 or both are 1. That is the XNOR function.</p>${tbl(["A","B","A=B","A&gt;B","A&lt;B"],[[0,0,1,0,0],[0,1,0,0,1],[1,0,0,1,0],[1,1,1,0,0]])}
+<p class="eq">A=B: A′B′ + AB (XNOR) &nbsp; A&gt;B: AB′ &nbsp; A&lt;B: A′B</p><div class="fl">${sv(XN("A","B"),"A=B")}${sv(AND(NV("A"),NN(NV("B"))),"A&gt;B")}${sv(AND(NN(NV("A")),NV("B")),"A&lt;B")}</div>
+<h4>4-bit equality comparator</h4><p>Compare each bit pair with its own XNOR gate (Y0…Y3). The words are equal only when all four bit pairs are equal, so the XNOR outputs go to an AND gate: Y = 1 when A = B, Y = 0 when A ≠ B.</p>${sv(AND(...[0,1,2,3].map(i=>XN("A"+i,"B"+i))),"Y")}
+<h4>Magnitude comparison</h4><p>Compare from the most significant bit down. The first bit position where the numbers differ decides the result. Let x<sub>i</sub> = XNOR(A<sub>i</sub>, B<sub>i</sub>):</p><p class="eq">A&gt;B = A3B3′ + x3·A2B2′ + x3x2·A1B1′ + x3x2x1·A0B0′</p>
+<h4>7485 4-bit magnitude comparator</h4><p>Inputs: word A (A0–A3), word B (B0–B3) and three <b>cascading inputs</b> (A&gt;B, A&lt;B, A=B). Outputs: A&gt;B, A&lt;B, A=B. If the two 4-bit words differ, the comparing inputs alone decide the outputs. If they are equal, the outputs copy the cascading inputs, which is what lets several chips be chained. For a single chip tie the cascading input A=B to +5 V and A&gt;B, A&lt;B to ground.</p>
+<p><b>Try it:</b> set A and B (single 7485, cascading inputs wired as above).</p>${wdg("w-cmp",["A3","A2","A1","A0","B3","B2","B1","B0"],[1,0,1,0,1,1,0,1],st=>{const a=st.A3*8+st.A2*4+st.A1*2+st.A0,b=st.B3*8+st.B2*4+st.B1*2+st.B0;let why="all four bit pairs are equal, so the outputs copy the cascading inputs (A=B is HIGH)";
+for(let i=3;i>=0;i--){const x=st["A"+i],y=st["B"+i];if(x!==y){why=`the first difference from the MSB is bit ${i} (A${i}=${x}, B${i}=${y}), so A ${x>y?"&gt;":"&lt;"} B`;break}}
+return`A = ${a}, B = ${b}: ${why}.<div>${led("A&gt;B",+(a>b))}${led("A=B",+(a===b))}${led("A&lt;B",+(a<b))}</div>`})}
+<p><b>Example from the slide:</b> A = 1010, B = 1101. A3 = B3 = 1, then A2 = 0 and B2 = 1, so A &lt; B. Outputs: A&gt;B LOW, A&lt;B HIGH, A=B LOW.</p>
+<h4>Cascading for 8-bit words</h4><p>Use two 7485s. The low-order chip (7485-X) compares A3–A0 with B3–B0 and has its cascading inputs set as for a single chip (A=B HIGH, others LOW). Its three outputs go to the cascading inputs of the high-order chip (7485-Y), which compares A7–A4 with B7–B4. Y's outputs are the 8-bit result: the upper nibble decides unless it is equal, in which case the lower nibble's result passes through.</p>
+<h4>Application: photocopier control</h4><p>Register A holds the number of copies made and register B the number requested. With A = 0010 (2 copies made) and B = 1000 (8 requested), the 7485 gives A &lt; B, so the A&lt;B output (1 = CONTINUE COPYING) is active. When the counts become equal the A=B output (STOP COPYING) switches on.</p>`;
+if(!seen.cc){seen.cc=1;html+=`<h2 id="gcc">${GN.cc}</h2>`;nav+=`<a href="#gcc">Concepts</a>`}
+html+=card("Multiplexer (MUX)","data selector: many inputs, one output",muxBody)+card("Demultiplexer (DMUX)","data distributor: one input, many outputs",dmuxBody)+card("Comparators","equal, greater or less",cmpBody);
+nav+=`<button onclick="document.querySelectorAll('details').forEach(d=>d.open=true)">Expand all</button><button onclick="document.querySelectorAll('details').forEach(d=>d.open=false)">Collapse all</button>`;
+document.getElementById("root").innerHTML=html;document.getElementById("nav").innerHTML=nav;initWidgets();
+</script></body></html>
